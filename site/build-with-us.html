@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniti: build with us</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#0A0A0A}
+a{color:#EDEDEA;text-decoration:none}a:hover{color:#FFFFFF}
+@media (max-width: 860px){.u-essay{padding:100px 32px 40px !important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div style="width: 100%; background: #0A0A0A; display: flex; flex-direction: column">
+  <div style="position: relative; isolation: isolate; overflow: hidden; width: 100%; box-sizing: border-box; background: #0A0A0A; color: #EDEDEA; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column">
+    <canvas aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none"></canvas>
+  <header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 28px 32px">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 500; letter-spacing: -0.03em; line-height: 1">
+      <svg width="26" height="26" viewBox="-12 -12 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M11.69 -0.50 L11.59 -1.57 L11.42 -2.56 L11.15 -3.53 L10.81 -4.48 L10.39 -5.39 L9.88 -6.26 L9.31 -7.08 L8.62 -7.91 L6.35 -5.64 L5.61 -4.49 L5.08 -3.56 L4.63 -2.65 L4.25 -1.76 L5.15 -1.40 L6.11 -1.07 L7.14 -0.79 L8.48 -0.50ZM7.91 -8.62 L7.08 -9.31 L6.26 -9.88 L5.39 -10.39 L4.48 -10.81 L3.53 -11.15 L2.56 -11.42 L1.57 -11.59 L0.50 -11.69 L0.50 -8.48 L0.79 -7.14 L1.07 -6.11 L1.40 -5.15 L1.76 -4.25 L2.65 -4.63 L3.56 -5.08 L4.49 -5.61 L5.64 -6.35ZM-0.50 -11.69 L-1.57 -11.59 L-2.56 -11.42 L-3.53 -11.15 L-4.48 -10.81 L-5.39 -10.39 L-6.26 -9.88 L-7.08 -9.31 L-7.91 -8.62 L-5.64 -6.35 L-4.49 -5.61 L-3.56 -5.08 L-2.65 -4.63 L-1.76 -4.25 L-1.40 -5.15 L-1.07 -6.11 L-0.79 -7.14 L-0.50 -8.48ZM-8.62 -7.91 L-9.31 -7.08 L-9.88 -6.26 L-10.39 -5.39 L-10.81 -4.48 L-11.15 -3.53 L-11.42 -2.56 L-11.59 -1.57 L-11.69 -0.50 L-8.48 -0.50 L-7.14 -0.79 L-6.11 -1.07 L-5.15 -1.40 L-4.25 -1.76 L-4.63 -2.65 L-5.08 -3.56 L-5.61 -4.49 L-6.35 -5.64ZM-11.69 0.50 L-11.59 1.57 L-11.42 2.56 L-11.15 3.53 L-10.81 4.48 L-10.39 5.39 L-9.88 6.26 L-9.31 7.08 L-8.62 7.91 L-6.35 5.64 L-5.61 4.49 L-5.08 3.56 L-4.63 2.65 L-4.25 1.76 L-5.15 1.40 L-6.11 1.07 L-7.14 0.79 L-8.48 0.50ZM-7.91 8.62 L-7.08 9.31 L-6.26 9.88 L-5.39 10.39 L-4.48 10.81 L-3.53 11.15 L-2.56 11.42 L-1.57 11.59 L-0.50 11.69 L-0.50 8.48 L-0.79 7.14 L-1.07 6.11 L-1.40 5.15 L-1.76 4.25 L-2.65 4.63 L-3.56 5.08 L-4.49 5.61 L-5.64 6.35ZM0.50 11.69 L1.57 11.59 L2.56 11.42 L3.53 11.15 L4.48 10.81 L5.39 10.39 L6.26 9.88 L7.08 9.31 L7.91 8.62 L5.64 6.35 L4.49 5.61 L3.56 5.08 L2.65 4.63 L1.76 4.25 L1.40 5.15 L1.07 6.11 L0.79 7.14 L0.50 8.48ZM8.62 7.91 L9.31 7.08 L9.88 6.26 L10.39 5.39 L10.81 4.48 L11.15 3.53 L11.42 2.56 L11.59 1.57 L11.69 0.50 L8.48 0.50 L7.14 0.79 L6.11 1.07 L5.15 1.40 L4.25 1.76 L4.63 2.65 L5.08 3.56 L5.61 4.49 L6.35 5.64Z"></path></svg>
+      Project Uniti
+    </a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <a href="index.html" style="display: inline-flex; align-items: center; height: 24px; padding: 0 12px; box-sizing: border-box; border: 1px solid #FFFFFF; border-radius: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; background: rgba(10, 10, 10, 0.5); color: #FFFFFF">Story</a>
+      <a href="open-source.html" style="display: inline-flex; align-items: center; height: 24px; padding: 0 12px; box-sizing: border-box; border: 1px solid #FFFFFF; border-radius: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; background: rgba(10, 10, 10, 0.5); color: #FFFFFF">Open source vision</a>
+            <a href="who-we-are.html" style="display: inline-flex; align-items: center; height: 24px; padding: 0 12px; box-sizing: border-box; border: 1px solid #FFFFFF; border-radius: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; background: rgba(10, 10, 10, 0.5); color: #FFFFFF">Who we are</a>
+      <a href="https://github.com/UnitiOS/uniti-os-spec" style="display: inline-flex; align-items: center; height: 24px; padding: 0 12px; box-sizing: border-box; border: 1px solid #FFFFFF; border-radius: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; background: rgba(10, 10, 10, 0.5); color: #FFFFFF">GitHub</a>
+    </nav>
+  </header>
+  <div id="build" style="padding: 180px 32px 200px clamp(40px, 7vw, 128px); display: flex; flex-direction: column; gap: 48px; max-width: 680px">
+    <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A3A8B0; margin-bottom: -28px">Build with us</span>
+    <p style="margin: 0; font-size: 18px; line-height: 1.75; color: #C9CDD3">Project Uniti is at an early stage. Right now a core team is creating its DNA: the foundations that will make it easy for everyone to build on. We expect it to be ready in the second quarter of 2027. In the meantime, explore our progress on <a href="https://github.com/UnitiOS/uniti-os-spec" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px">GitHub</a>, connect it to your own AI and ask it how Uniti works. Questions or ideas? Reach us at <a href="mailto:hello@projectuniti.org" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px">hello@projectuniti.org</a>.</p>
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 460px; margin-top: 8px">
+      <h2 style="margin: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: #A3A8B0">Expected roadmap</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #26272B">
+        <li style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #26272B"><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; box-sizing: border-box; background: #A3A8B0; border: none"></span><span style="flex: 1; font-size: 15px; color: #E4E6EA">Philosophy and principles</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A8B0">Done</span></li>
+        <li style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #26272B"><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; box-sizing: border-box; background: #A3A8B0; border: none"></span><span style="flex: 1; font-size: 15px; color: #E4E6EA">Proof of concept</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A8B0">Done</span></li>
+        <li style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #26272B"><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; box-sizing: border-box; background: #D6F53B; border: none"></span><span style="flex: 1; font-size: 15px; color: #E4E6EA">Standard and specification</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #D6F53B">In progress</span></li>
+        <li style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #26272B"><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; box-sizing: border-box; background: transparent; border: 1.5px solid #EDEDEA"></span><span style="flex: 1; font-size: 15px; color: #E4E6EA">UnitiOS Base</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #EDEDEA">Next</span></li>
+        <li style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #26272B"><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; box-sizing: border-box; background: transparent; border: 1.5px solid #5A5D63"></span><span style="flex: 1; font-size: 15px; color: #E4E6EA">CommunityOS MVP</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A8F98">Q2 2027</span></li>
+      </ol>
+    </div>
+    <p style="margin: 16px 0 -24px; font-size: 20px; line-height: 1.45; color: #FFFFFF">Become part of Uniti from the start. We’ll let you know when we’re ready.</p>
+    <!--sc-if-->
+      <form style="display: flex; flex-direction: column; gap: 12px">
+        <label for="email" style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A8B0">Email address</label>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <input id="email" name="email" type="email" required="required" placeholder="you@example.org" style="flex: 1 1 260px; min-width: 0; height: 44px; padding: 0 14px; box-sizing: border-box; background: #121214; border: 1px solid #3A3C40; border-radius: 0; color: #FFFFFF; font-family: 'Geist', system-ui, sans-serif; font-size: 16px">
+          <button type="submit" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; box-sizing: border-box; background: #EDEDEA; border: 1px solid #EDEDEA; border-radius: 999px; color: #0A0A0A; font-family: 'Geist', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer">I’m in <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    <!--/sc-if-->
+    <!--sc-if--><!--/sc-if-->
+  </div>
+  </div>
+  <footer style="width: 100%; background: #0A0A0A; border-top: 1px solid #1F2023">
+    <div style="box-sizing: border-box; padding: 28px 32px 36px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #6B7079">
+      <span>© 2026 Project Uniti</span>
+      
+      <span style="flex: 1 1 0"></span>
+      <a href="https://github.com/UnitiOS/uniti-os-spec" style="color: #C9CDD3">GitHub</a>
+      <a href="mailto:hello@projectuniti.org" style="color: #C9CDD3">Contact</a>
+    </div>
+  </footer>
+</div>
+</div>
+<template id="dc-template" data-hydrate>
+<div style="width: 100%; background: #0A0A0A; display: flex; flex-direction: column">
+  <div style="position: relative; isolation: isolate; overflow: hidden; width: 100%; box-sizing: border-box; background: #0A0A0A; color: #EDEDEA; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column">
+    <canvas ref="{{streamsRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none"></canvas>
+  <dc-static></dc-static>
+  <div id="build" style="padding: 180px 32px 200px clamp(40px, 7vw, 128px); display: flex; flex-direction: column; gap: 48px; max-width: 680px">
+    <dc-static></dc-static>
+    <dc-static></dc-static>
+    <dc-static></dc-static>
+    <dc-static></dc-static>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <form onsubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 12px">
+        <label for="email" style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A8B0">Email address</label>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <input id="email" name="email" type="email" required="required" placeholder="you@example.org" style="flex: 1 1 260px; min-width: 0; height: 44px; padding: 0 14px; box-sizing: border-box; background: #121214; border: 1px solid #3A3C40; border-radius: 0; color: #FFFFFF; font-family: 'Geist', system-ui, sans-serif; font-size: 16px">
+          <button type="submit" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; box-sizing: border-box; background: #EDEDEA; border: 1px solid #EDEDEA; border-radius: 999px; color: #0A0A0A; font-family: 'Geist', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer">I’m in <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <p role="status" style="margin: 0; font-size: 16px; line-height: 1.6; color: #D6F53B">Welcome. You’re part of it now, and we’ll be in touch as Uniti takes shape.</p>
+    </sc-if>
+  </div>
+  </div>
+  <dc-static></dc-static>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+const STREAM_CFG = { seed: 11, density: 0.16, minLen: 0.12, maxLen: 0.4, rightMin: 0.72, leftMin: 0.58, alpha: 0.75 };
+class Component extends DCLogic {
+  _streamMount() {
+    this._onStreamResize = () => { clearTimeout(this._stT); this._stT = setTimeout(() => this.drawStreams(), 60); };
+    window.addEventListener('resize', this._onStreamResize);
+    setTimeout(() => this.drawStreams(), 30);
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.drawStreams()); } catch (e) {}
+  }
+  _streamUnmount() {
+    clearTimeout(this._stT);
+    if (this._onStreamResize) window.removeEventListener('resize', this._onStreamResize);
+  }
+  drawStreams() {
+    const el = this.stEl;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    el.width = Math.round(r.width * dpr); el.height = Math.round(r.height * dpr);
+    const ctx = el.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, r.width, r.height);
+    const C = STREAM_CFG, lh = 7, cw = 4.2;
+    const rows = Math.floor(r.height / lh), cols = Math.floor(r.width / cw);
+    ctx.font = (lh * 0.995).toFixed(2) + "px 'Geist Mono', ui-monospace, monospace";
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#B4B8BF';
+    const hash = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+    const alphas = [0.7, 0.5, 0.32, 0.18];
+    for (let row = 0; row < rows; row++) {
+      const band = hash(Math.floor(row / 7), C.seed + 1);
+      if (hash(row, C.seed) > C.density * (0.3 + 1.4 * band)) continue;
+      const right = Math.floor(cols * (C.rightMin + (1 - C.rightMin) * hash(row + 13, C.seed + 5)));
+      const len = Math.floor(cols * (C.minLen + (C.maxLen - C.minLen) * hash(row + 7, C.seed + 3)));
+      const left = Math.max(Math.floor(cols * C.leftMin), right - len);
+      const L = Math.max(1, right - left);
+      for (let c = left; c <= right; c++) {
+        const f = (right - c) / L;
+        const r1 = hash(c, row), r2 = hash(c + 91, row * 3);
+        let ch = '', z = 0;
+        if (f < 0.28) { ch = '='; z = 0; }
+        else if (f < 0.52) { ch = r1 < 0.5 ? '=' : '-'; z = 1; }
+        else if (f < 0.8) { ch = r1 < 0.75 ? '-' : ''; z = 2; }
+        else { ch = r1 < 0.55 ? '.' : ''; z = 3; }
+        if (r2 < 0.04) ch = '';
+        if (ch) { ctx.globalAlpha = alphas[z] * C.alpha; ctx.fillText(ch, c * cw, row * lh); }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  renderVals() {
+    if (!this.streamsRef) this.streamsRef = (el) => { this.stEl = el; };
+    return Object.assign({}, this._rv(), { streamsRef: this.streamsRef });
+  }
+  componentDidMount() { this._streamMount(); }
+  componentWillUnmount() { this._streamUnmount(); }
+  constructor(props) {
+    super(props);
+    this.state = { sent: false };
+  }
+  _rv() {
+    return {
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+DCLite.mount(Component, document.getElementById('app'), {});
+</script>
+</body>
+</html>
