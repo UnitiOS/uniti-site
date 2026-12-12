@@ -4,7 +4,7 @@ The front page of Uniti OS, and later its documentation, served as a static site
 
 | Folder | Holds |
 |---|---|
-| `src/` | **The design's pages, as given by the system's owner**: Story (`index.html`), Open source vision, Who we are, Build with us, and their runtime `js/dc-lite.js`. Edit the pages here |
+| `src/` | **The design's pages, as given by the system's owner**, with only the changes the system's owner asked for (below): Story (`index.html`), Open source vision, Who we are, Build with us, and their runtime `js/dc-lite.js`. Edit the pages here |
 | `site/` | **What is published**: built from `src/` by `tools/build.mjs`; never edited by hand |
 | `tools/` | The build and the checks (Node 22 and Chrome; no other dependency) |
 | [`design/`](design/README.md) | Assets the pages use as separate files. **Public once merged** — see its README |
@@ -37,6 +37,15 @@ The screenshots are left in `.check/` (not committed). At every request to merge
 
 **How changes land:** through a request to merge; only the system's owner merges, after looking at the pages. The visual design is the system's owner's.
 
+## Changes to the design
+
+Only what the system's owner asked for.
+
+| Page | Change | Why |
+|---|---|---|
+| Open source vision | The disclaimer's close button closes it | In the design it did nothing: its handler was written `{closeDisc}`, one brace short |
+| Story | The tab's title is "Project Uniti" | In the design it read "Uniti: black landing with Atlas", the mock-up's working name |
+
 ## Status
 
 | Step | Status |
@@ -44,5 +53,5 @@ The screenshots are left in `.check/` (not committed). At every request to merge
 | The repository, its protection | Done |
 | The design | Received (in `private/`), its pages in `src/` |
 | The pages — four, the design unchanged | Built, checked |
-| GitHub Pages, as a trial | After the first merge |
+| GitHub Pages, as a trial | On line since 2026-12-12: `https://unitios.github.io/uniti-site/` |
 | On line with the domain | — |
