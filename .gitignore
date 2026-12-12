@@ -1,0 +1,10 @@
+# Not final, or not ours to publish: kept on the machine only
+/private/
+
+# Tools and systems
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*credentials*
