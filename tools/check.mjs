@@ -84,19 +84,20 @@ try {
     else fail(page, 'without JavaScript the text differs from the design');
 
     // 5. Pixels. Reduced motion stills the canvases; SVG and CSS animations are paused at the
-    //    same moment in both. Text can render a hair differently from one run to the next, so a
-    //    pixel passes if it equals the design's in any of up to three runs of the design.
+    //    same moment in both. Text can render a hair differently from one run to the next, so both
+    //    are shot again, up to three times; a pixel passes if it equals the design's in any of its runs.
     const still = '<script>document.querySelectorAll("svg").forEach(function(s){s.pauseAnimations();s.setCurrentTime(1)});document.getAnimations().forEach(function(a){a.pause();a.currentTime=1000});</script>\n';
     const stillSrc = insertBefore(src, '</body>', still), stillBuilt = insertBefore(built, '</body>', still);
     for (const s of SIZES) {
       const tall = readOut(dumpDom(design.write(page + '.html', insertBefore(src, '</body>', emit('document.documentElement.scrollHeight'))), { width: s.width }));
       const height = Math.min(16000, Math.max(900, tall));
       const shot = (w, html, name) => { const f = join(OUT, `${page}-${s.name}-${name}.png`); w.write(page + '.html', html); screenshot(join(w.dir, page + '.html'), f, { width: s.width, height, reduce: true }); return f; };
-      const fb = shot(site, stillBuilt, 'site');
       const refs = [readPng(shot(design, stillSrc, 'design'))];
-      const b = readPng(fb);
-      let d = diff(refs, b);
-      while (d.count > 0 && refs.length < 3) { refs.push(readPng(shot(design, stillSrc, 'design-' + (refs.length + 1)))); d = diff(refs, b); }
+      let d = diff(refs, readPng(shot(site, stillBuilt, 'site')));
+      for (let run = 2; d.count > 0 && run <= 3; run++) {
+        refs.push(readPng(shot(design, stillSrc, 'design-' + run)));
+        d = diff(refs, readPng(shot(site, stillBuilt, 'site-' + run)));
+      }
       if (d.count === 0) pass(`${s.name} (${s.width} px wide): identical to the design, pixel for pixel`);
       else fail(page, `${s.name}: ${d.count < 0 ? d.note : `${d.count} pixels differ, in the box ${d.box.join(',')}`}`);
     }
