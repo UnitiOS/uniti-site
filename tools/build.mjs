@@ -16,6 +16,9 @@ const RUNTIME = join(SRC, 'js', 'dc-lite.js');
 const APP = '<div id="app"></div>';
 const RUNTIME_TAG = '<script src="js/dc-lite.js"></script>';
 const TEMPLATE = /<template id="dc-template">([\s\S]*?)<\/template>/;
+// The markup is written as a visitor with motion on first sees it, whatever this machine's
+// own setting for reduced motion is, so every machine builds the same site/.
+const MOTION_ON = '<script>(function(){var m=window.matchMedia.bind(window);window.matchMedia=function(q){return /prefers-reduced-motion/.test(q)?{matches:false,media:q,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){}}:m(q)}})();</script>\n';
 
 // Runs in the page after its first render: the rendered markup, and the template reduced to
 // a skeleton where every subtree with no binding becomes one <dc-static>.
@@ -48,7 +51,7 @@ try {
   for (const page of PAGES) {
     const src = readFileSync(join(SRC, page + '.html'), 'utf8');
     if (!src.includes(APP) || !TEMPLATE.test(src)) throw new Error(page + ': not a page of the design (no #app or template).');
-    let probe = insertBefore(src, RUNTIME_TAG, FREEZE);
+    let probe = insertBefore(src, RUNTIME_TAG, MOTION_ON + FREEZE);
     probe = insertBefore(probe, '</body>', emit(SNAPSHOT));
     const out = readOut(dumpDom(work.write(page + '.html', probe)));
     const html = src
