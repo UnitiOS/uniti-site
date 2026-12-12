@@ -1,8 +1,8 @@
 // Shared helpers: run headless Chrome on a page and read the DOM it ends with.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const CANDIDATES = [
@@ -22,10 +22,12 @@ export const PAGES = ['index', 'open-source', 'who-we-are', 'build-with-us'];
 // Timers and animation frames do nothing, so the page stays in the state its first render left it in.
 export const FREEZE = '<script>window.setTimeout=function(){return 0};window.setInterval=function(){return 0};window.requestAnimationFrame=function(){return 0};</script>\n';
 
-// A work folder outside the repository, holding a page beside a copy of the runtime.
+// A work folder outside the repository, holding a page beside a copy of the runtime and the
+// other scripts of its folder.
 export function workdir(runtime) {
   const dir = mkdtempSync(join(tmpdir(), 'uniti-site-'));
   mkdirSync(join(dir, 'js'));
+  for (const f of readdirSync(dirname(runtime))) if (f !== 'dc-lite.js') copyFileSync(join(dirname(runtime), f), join(dir, 'js', f));
   copyFileSync(runtime, join(dir, 'js', 'dc-lite.js'));
   return {
     dir,

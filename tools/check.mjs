@@ -3,7 +3,8 @@
 //   2. after the script runs, the page's markup is the same as the design's page;
 //   4. without JavaScript, the page holds the same text as the design shows;
 //   3. clicking every button and sending the form changes the page as it does in the design;
-//   5. screenshots of the design and of the site, on a computer and a phone, are the same pixel for pixel.
+//   5. screenshots of the design and of the site, on a computer and a phone, are the same pixel for pixel;
+//   6. on a phone, the menu opens from its button and closes with Esc, the focus going in and back.
 //
 //   node tools/check.mjs [page …]   (screenshots are left in .check/ to look at)
 import { readFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -82,6 +83,14 @@ try {
     const bare = readOut(dumpDom(site.write(page + '.html', insertBefore(noScript, '</body>', emit(TEXT)))));
     if (shown === bare) pass(`without JavaScript the page holds the same text (${shown.length} characters)`);
     else fail(page, 'without JavaScript the text differs from the design');
+
+    // 6. The phone's menu (a window this narrow gets the phone's styles).
+    const MENU = `(function(){var m=document.getElementById('u-menu'),b=document.querySelector('.u-mb-top');if(!m||!b)return 'no menu';` +
+      `b.click();var r=[!m.hidden,b.getAttribute('aria-expanded')==='true',m.contains(document.activeElement)];` +
+      `document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));r.push(m.hidden,b.getAttribute('aria-expanded')==='false',document.activeElement===b);return r.join(',')})()`;
+    const menu = readOut(dumpDom(site.write(page + '.html', insertBefore(built, '</body>', emit(MENU))), { width: 390 }));
+    if (menu === 'true,true,true,true,true,true') pass('on a phone the menu opens from its button and closes with Esc');
+    else fail(page, `phone menu: ${menu} (open, marked open, focus inside, closed, marked closed, focus back)`);
 
     // 5. Pixels. Reduced motion stills the canvases; SVG and CSS animations are paused at the
     //    same moment in both. Text can render a hair differently from one run to the next, so both
