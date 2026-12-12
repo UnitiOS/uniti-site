@@ -27,7 +27,7 @@ node tools/check.mjs     # site/ is the design, unchanged
 | Same markup | After the script runs, the page's markup is the same as the design's page |
 | Same behaviour | After clicking every button and sending the form, the page is the same as the design's |
 | Without JavaScript | The page holds the same text the design shows |
-| Same pixels | Screenshots on a computer (1440 px) and a phone (390 px) are identical to the design's, pixel for pixel, with animations stilled at the same moment |
+| Same pixels | Screenshots on a computer (1440 px) and a phone (390 px) are identical to the design's, pixel for pixel, with animations stilled at the same moment. Each page is shown in a frame exactly that wide: headless Chrome makes no window narrower than about 500 px |
 
 The screenshots are left in `.check/` (not committed). At every request to merge, CI runs the build and the checks; its screenshots are kept with the run.
 
@@ -45,6 +45,8 @@ Only what the system's owner asked for.
 |---|---|---|
 | Open source vision | The disclaimer's close button closes it | In the design it did nothing: its handler was written `{closeDisc}`, one brace short |
 | Story | The tab's title is "Project Uniti" | In the design it read "Uniti: black landing with Atlas", the mock-up's working name |
+| Story, on a phone | The menu wraps onto a second line; the opening text wraps to the screen, clear of the side label "Story"; the opening section grows if its text needs it | The opening text ran past the screen's edge and was cut, and the menu's buttons were squeezed. Rules for screens up to 860 px only: on a computer the page is unchanged, pixel for pixel |
+| Open source vision, on a phone | The menu wraps below the name, as on Who we are and Build with us | The menu ran past the screen's edge. Rules for screens up to 760 px only |
 
 ## Status
 
