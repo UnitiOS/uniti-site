@@ -1,0 +1,28 @@
+# At every request to merge: site/ is built from src/ as committed, and is the design unchanged.
+name: check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: site/ is what src/ builds to
+        run: |
+          node tools/build.mjs
+          git diff --exit-code -- site/ || { echo "site/ is out of date: run node tools/build.mjs and commit it."; exit 1; }
+      - name: site/ is the design, unchanged
+        run: node tools/check.mjs
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: .check/
+          retention-days: 14

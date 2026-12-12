@@ -4,20 +4,45 @@ The front page of Uniti OS, and later its documentation, served as a static site
 
 | Folder | Holds |
 |---|---|
+| `src/` | **The design's pages, as given by the system's owner**: Story (`index.html`), Open source vision, Who we are, Build with us, and their runtime `js/dc-lite.js`. Edit the pages here |
+| `site/` | **What is published**: built from `src/` by `tools/build.mjs`; never edited by hand |
+| `tools/` | The build and the checks (Node 22 and Chrome; no other dependency) |
 | [`design/`](design/README.md) | Assets the pages use as separate files. **Public once merged** — see its README |
-| `private/uniti-landing-components/` | **The design**, given by the system's owner: the reference for every page, kept as given |
-| `private/` | Assets not final or not ours to publish. **Never committed** (listed in `.gitignore`); kept on the machine only |
-| `site/` | The pages themselves, once written |
+| `private/` | The design as delivered, and anything not final. **Never committed** (listed in `.gitignore`); kept on the machine only |
 
-**Hosting:** GitHub Pages first, as a trial, free for a public repository, with the domain once it is bought. AWS stays an open option: the site is plain static files, so it can move.
+## Build and check
 
-**How changes land:** through a request to merge; only the system's owner merges, after looking at the pages. The visual design is the system's owner's to judge.
+```
+node tools/build.mjs     # src/ -> site/
+node tools/check.mjs     # site/ is the design, unchanged
+```
+
+**The build** opens each page of `src/` in headless Chrome, writes its first render into the page's markup, and keeps the design's script, which attaches to that markup and runs the page as before. So the text is in the page itself — readable without JavaScript and by search engines — and the page behaves exactly as the design does.
+
+**The checks**, for each page:
+
+| Check | Passes when |
+|---|---|
+| The script attaches | The design's script attaches to the written markup, with no error |
+| Same markup | After the script runs, the page's markup is the same as the design's page |
+| Same behaviour | After clicking every button and sending the form, the page is the same as the design's |
+| Without JavaScript | The page holds the same text the design shows |
+| Same pixels | Screenshots on a computer (1440 px) and a phone (390 px) are identical to the design's, pixel for pixel, with animations stilled at the same moment |
+
+The screenshots are left in `.check/` (not committed). At every request to merge, CI runs the build and the checks; its screenshots are kept with the run.
+
+## Hosting
+
+**GitHub Pages first, as a trial**: at every merge into `main` that changes `site/`, the workflow `pages` publishes `site/`. **AWS stays an open option**: the site is plain static files, so it can move. The domain comes once it is bought.
+
+**How changes land:** through a request to merge; only the system's owner merges, after looking at the pages. The visual design is the system's owner's.
 
 ## Status
 
 | Step | Status |
 |---|---|
 | The repository, its protection | Done |
-| The design's assets | Received (kept in `private/`) |
-| The pages — four: Story, Open source vision, Who we are, Build with us | — |
+| The design | Received (in `private/`), its pages in `src/` |
+| The pages — four, the design unchanged | Built, checked |
+| GitHub Pages, as a trial | After the first merge |
 | On line with the domain | — |

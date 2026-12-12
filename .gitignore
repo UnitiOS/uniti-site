@@ -8,3 +8,6 @@ Thumbs.db
 .env
 .env.*
 *credentials*
+
+# What tools/check.mjs leaves to look at
+/.check/
