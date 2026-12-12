@@ -28,6 +28,17 @@ const share = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><
 <p style="margin:34px 0 0;font-family:'Barlow',system-ui,sans-serif;font-size:30px;font-weight:500;letter-spacing:0.01em;color:#D6F53B">By humanity, for humanity.</p>
 </div></div></body></html>`;
 
+// The square share image, 800 x 800, for the apps that show a square (WhatsApp, Signal): the Atlas
+// fills the square, the name and the line sit at its foot.
+const square = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><body style="margin:0;background:#0A0A0A">
+<div style="position:relative;width:800px;height:800px;overflow:hidden;background:#0A0A0A">
+<pre style="position:absolute;right:-8px;top:0;transform:scale(0.84);transform-origin:top right;margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:7px;line-height:7.04px;letter-spacing:0;color:#EDEDEA;opacity:0.92;white-space:pre">${atlas}</pre>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,#0A0A0A 0%,rgba(10,10,10,.92) 24%,rgba(10,10,10,0) 52%)"></div>
+<div style="position:absolute;left:64px;bottom:64px">
+<div style="display:flex;align-items:center;gap:20px;font-family:'Geist',system-ui,sans-serif;font-size:52px;font-weight:500;letter-spacing:-0.03em;line-height:1;color:#EDEDEA"><svg width="56" height="56" viewBox="-12 -12 24 24">${logo}</svg>Project Uniti</div>
+<p style="margin:26px 0 0;font-family:'Barlow',system-ui,sans-serif;font-size:30px;font-weight:500;letter-spacing:0.01em;color:#D6F53B">By humanity, for humanity.</p>
+</div></div></body></html>`;
+
 const work = workdir(join(ROOT, 'src', 'js', 'dc-lite.js'));
 try {
   work.write('icon.svg', icon);
@@ -36,5 +47,6 @@ try {
     screenshot(f, join(DESIGN, name), { width: size, height: size, budget: 1000 });
   }
   screenshot(work.write('share.html', share), join(DESIGN, 'share.png'), { width: 1200, height: 630, budget: 6000 });
+  screenshot(work.write('share-square.html', square), join(DESIGN, 'share-square.png'), { width: 800, height: 800, budget: 6000 });
 } finally { work.remove(); }
-console.log('design/: icon.svg, icon-32.png, apple-touch-icon.png, share.png');
+console.log('design/: icon.svg, icon-32.png, apple-touch-icon.png, share.png, share-square.png');

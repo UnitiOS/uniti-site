@@ -8,5 +8,6 @@ Assets the pages use as separate files: images, logos, icons, fonts. The design 
 |---|---|---|
 | `icon.svg`, `icon-32.png`, `apple-touch-icon.png` | The tab icon (and the icon a phone keeps on its home screen): the logo of the pages, white on their black | Made by `tools/brand.mjs` from the logo in `src/index.html` |
 | `share.png` | The image shown when a link to the site is shared (1200 × 630): the name, the line "By humanity, for humanity." and the ASCII Atlas, in the pages' colours and fonts | Made by `tools/brand.mjs` from the front page's logo and ASCII Atlas |
+| `share-square.png` | The same, square (800 × 800), for the apps that show a square, such as WhatsApp and Signal: the Atlas fills the square, the name and the line at its foot. Pages list it second, after `share.png` | Made by `tools/brand.mjs` |
 
 The build copies these files into `site/img/`.
