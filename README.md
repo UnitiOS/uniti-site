@@ -28,6 +28,7 @@ node tools/brand.mjs     # the tab icon and the share image, into design/ (only 
 | Same markup | After the script runs, the page's markup is the same as the design's page |
 | Same behaviour | After clicking every button and sending the form, the page is the same as the design's |
 | Without JavaScript | The page holds the same text the design shows |
+| Phone menu | On a phone, the menu opens from its button and closes with Esc, the focus moving into it and back |
 | Same pixels | Screenshots on a computer (1440 px) and a phone (390 px) are identical to the design's, pixel for pixel, with animations stilled at the same moment. Each page is shown in a frame exactly that wide: headless Chrome makes no window narrower than about 500 px |
 
 The screenshots are left in `.check/` (not committed). At every request to merge, CI runs the build and the checks; its screenshots are kept with the run.
@@ -49,7 +50,8 @@ Only what the system's owner asked for.
 | Story, on a phone | The menu wraps onto a second line; the opening text wraps to the screen, clear of the side label "Story"; the opening section grows if its text needs it | The opening text ran past the screen's edge and was cut, and the menu's buttons were squeezed. Rules for screens up to 860 px only: on a computer the page is unchanged, pixel for pixel |
 | Every page, in the head | A tab icon, a short description, and a share image | Asked for by the system owner, who chose the icon and the image. The description is each page's own opening text. The share image's address is the GitHub Pages one, `https://unitios.github.io/uniti-site/`: it changes when the domain comes |
 | Every page, on a phone (up to 600 px) | One margin of 24 px for the name, the menu and the text; the menu as a block of two by two, its buttons of one height and taller to touch; less empty space above the first heading; headings that break evenly. Story: the ASCII Atlas shown whole between the menu and the opening text, fading into it, in place of a faint slice of its arm, and the side label "Story" hidden. Who we are: each label above its text. Open source vision: the drifting lines behind the opening text fainter | The system owner found the phone view rough and asked for it to be polished. On tablets and computers every page is unchanged, pixel for pixel |
-| Every page, in the head | A second share image, square | Apps that show a square, such as WhatsApp, cut the wide one. The wide one stays first, for the others |
+| Every page, on a phone (up to 600 px) | The four buttons give way to one button "Menu", which opens a full-screen list of the pages, numbered, the current one marked; "Close" or Esc closes it. A bar with the name and the button slides in while the visitor scrolls up, and away while they scroll down (`src/js/menu.js`). Without JavaScript the four buttons stay. Story and Open source vision: the opening heading larger (32 px), the text under it smaller (15 px). Story: the Atlas fades softly behind the name at the top | Asked for by the system owner, who chose the menu, the sizes and the fade from mock-ups |
+| Every page, in the head | A second share image, square: the logo and the name large in the middle, the Atlas faint behind | Apps that show a square, such as WhatsApp, show it small with rounded corners and cut the wide one. The wide one stays first, for the others |
 | Open source vision, on a phone | The menu wraps below the name, as on Who we are and Build with us | The menu ran past the screen's edge. Rules for screens up to 760 px only |
 
 ## Status

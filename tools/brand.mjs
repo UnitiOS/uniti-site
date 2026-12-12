@@ -28,15 +28,14 @@ const share = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><
 <p style="margin:34px 0 0;font-family:'Barlow',system-ui,sans-serif;font-size:30px;font-weight:500;letter-spacing:0.01em;color:#D6F53B">By humanity, for humanity.</p>
 </div></div></body></html>`;
 
-// The square share image, 800 x 800, for the apps that show a square (WhatsApp, Signal): the Atlas
-// fills the square, the name and the line sit at its foot.
+// The square share image, 800 x 800, for the apps that show a square (WhatsApp, Signal), often small
+// and with rounded corners: the logo and the name large, in the middle, the Atlas faint behind.
 const square = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><body style="margin:0;background:#0A0A0A">
 <div style="position:relative;width:800px;height:800px;overflow:hidden;background:#0A0A0A">
-<pre style="position:absolute;right:-8px;top:0;transform:scale(0.84);transform-origin:top right;margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:7px;line-height:7.04px;letter-spacing:0;color:#EDEDEA;opacity:0.92;white-space:pre">${atlas}</pre>
-<div style="position:absolute;inset:0;background:linear-gradient(0deg,#0A0A0A 0%,rgba(10,10,10,.92) 24%,rgba(10,10,10,0) 52%)"></div>
-<div style="position:absolute;left:64px;bottom:64px">
-<div style="display:flex;align-items:center;gap:20px;font-family:'Geist',system-ui,sans-serif;font-size:52px;font-weight:500;letter-spacing:-0.03em;line-height:1;color:#EDEDEA"><svg width="56" height="56" viewBox="-12 -12 24 24">${logo}</svg>Project Uniti</div>
-<p style="margin:26px 0 0;font-family:'Barlow',system-ui,sans-serif;font-size:30px;font-weight:500;letter-spacing:0.01em;color:#D6F53B">By humanity, for humanity.</p>
+<pre style="position:absolute;right:-60px;top:-40px;transform:scale(0.95);transform-origin:top right;margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:7px;line-height:7.04px;letter-spacing:0;color:#EDEDEA;opacity:0.22;white-space:pre">${atlas}</pre>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px">
+<svg width="260" height="260" viewBox="-12 -12 24 24">${logo}</svg>
+<div style="font-family:'Geist',system-ui,sans-serif;font-size:96px;font-weight:500;letter-spacing:-0.035em;line-height:1;color:#FFFFFF">Project Uniti</div>
 </div></div></body></html>`;
 
 const work = workdir(join(ROOT, 'src', 'js', 'dc-lite.js'));

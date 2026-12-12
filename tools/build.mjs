@@ -46,7 +46,7 @@ const SNAPSHOT = `(function(){
 })()`;
 
 mkdirSync(join(SITE, 'js'), { recursive: true });
-copyFileSync(RUNTIME, join(SITE, 'js', 'dc-lite.js'));
+for (const f of readdirSync(join(SRC, 'js'))) copyFileSync(join(SRC, 'js', f), join(SITE, 'js', f));
 // The design's assets (made by tools/brand.mjs), served from img/.
 mkdirSync(join(SITE, 'img'), { recursive: true });
 for (const f of readdirSync(DESIGN)) if (f !== 'README.md') copyFileSync(join(DESIGN, f), join(SITE, 'img', f));
