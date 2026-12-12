@@ -5,7 +5,7 @@
 //   node tools/build.mjs
 //
 // src/ holds the design's pages as given; edit them there, never in site/.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, FREEZE, workdir, dumpDom, insertBefore, readOut, emit } from './chrome.mjs';
@@ -13,6 +13,7 @@ import { PAGES, FREEZE, workdir, dumpDom, insertBefore, readOut, emit } from './
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src'), SITE = join(ROOT, 'site');
 const RUNTIME = join(SRC, 'js', 'dc-lite.js');
+const DESIGN = join(ROOT, 'design');
 const APP = '<div id="app"></div>';
 const RUNTIME_TAG = '<script src="js/dc-lite.js"></script>';
 const TEMPLATE = /<template id="dc-template">([\s\S]*?)<\/template>/;
@@ -46,6 +47,9 @@ const SNAPSHOT = `(function(){
 
 mkdirSync(join(SITE, 'js'), { recursive: true });
 copyFileSync(RUNTIME, join(SITE, 'js', 'dc-lite.js'));
+// The design's assets (made by tools/brand.mjs), served from img/.
+mkdirSync(join(SITE, 'img'), { recursive: true });
+for (const f of readdirSync(DESIGN)) if (f !== 'README.md') copyFileSync(join(DESIGN, f), join(SITE, 'img', f));
 const work = workdir(RUNTIME);
 try {
   for (const page of PAGES) {
