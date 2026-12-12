@@ -78,3 +78,14 @@ export function readOut(dom) {
 export function emit(expr) {
   return `<script>(function(){var v=(${expr});var o=document.createElement('div');o.id='__out';o.textContent=btoa(unescape(encodeURIComponent(JSON.stringify(v))));document.body.appendChild(o);})();</script>\n`;
 }
+
+// Headless Chrome makes no window narrower than about 500 px, so a phone's width is given to a frame
+// instead: the page is loaded in an iframe exactly that wide, which is what its layout sees.
+export function framed(work, name, width, height, script = '') {
+  return work.write(`frame-${name}`, `<!DOCTYPE html><html><body style="margin:0;overflow:hidden">` +
+    `<iframe src="${name}" style="border:0;display:block;width:${width}px;height:${height}px"></iframe>${script}</body></html>`);
+}
+
+// In the frame, the page posts a value to the frame page, which keeps it where readOut finds it.
+export const POST = (expr) => `<script>addEventListener('load',function(){setTimeout(function(){parent.postMessage((${expr}),'*')},100)})</script>\n`;
+export const RECEIVE = `<script>addEventListener('message',function(e){var o=document.createElement('div');o.id='__out';o.textContent=btoa(unescape(encodeURIComponent(JSON.stringify(e.data))));document.body.appendChild(o)})</script>`;

@@ -9,7 +9,7 @@
 import { readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, FREEZE, workdir, dumpDom, screenshot, insertBefore, readOut, emit } from './chrome.mjs';
+import { PAGES, FREEZE, workdir, dumpDom, screenshot, insertBefore, readOut, emit, framed, POST, RECEIVE } from './chrome.mjs';
 import { readPng, diff } from './png.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -89,9 +89,11 @@ try {
     const still = '<script>document.querySelectorAll("svg").forEach(function(s){s.pauseAnimations();s.setCurrentTime(1)});document.getAnimations().forEach(function(a){a.pause();a.currentTime=1000});</script>\n';
     const stillSrc = insertBefore(src, '</body>', still), stillBuilt = insertBefore(built, '</body>', still);
     for (const s of SIZES) {
-      const tall = readOut(dumpDom(design.write(page + '.html', insertBefore(src, '</body>', emit('document.documentElement.scrollHeight'))), { width: s.width }));
+      // Each page is shown in a frame exactly s.width wide (see framed in chrome.mjs).
+      design.write(page + '.html', insertBefore(src, '</body>', POST('document.documentElement.scrollHeight')));
+      const tall = readOut(dumpDom(framed(design, page + '.html', s.width, 900, RECEIVE), { budget: 3000 }));
       const height = Math.min(16000, Math.max(900, tall));
-      const shot = (w, html, name) => { const f = join(OUT, `${page}-${s.name}-${name}.png`); w.write(page + '.html', html); screenshot(join(w.dir, page + '.html'), f, { width: s.width, height, reduce: true }); return f; };
+      const shot = (w, html, name) => { const f = join(OUT, `${page}-${s.name}-${name}.png`); w.write(page + '.html', html); screenshot(framed(w, page + '.html', s.width, height), f, { width: s.width, height, reduce: true }); return f; };
       const refs = [readPng(shot(design, stillSrc, 'design'))];
       let d = diff(refs, readPng(shot(site, stillBuilt, 'site')));
       for (let run = 2; d.count > 0 && run <= 3; run++) {
