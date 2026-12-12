@@ -15,6 +15,7 @@ The front page of Uniti OS, and later its documentation, served as a static site
 ```
 node tools/build.mjs     # src/ -> site/
 node tools/check.mjs     # site/ is the design, unchanged
+node tools/brand.mjs     # the tab icon and the share image, into design/ (only when the logo or the Atlas changes)
 ```
 
 **The build** opens each page of `src/` in headless Chrome, writes its first render into the page's markup, and keeps the design's script, which attaches to that markup and runs the page as before. So the text is in the page itself — readable without JavaScript and by search engines — and the page behaves exactly as the design does.
@@ -46,6 +47,7 @@ Only what the system's owner asked for.
 | Open source vision | The disclaimer's close button closes it | In the design it did nothing: its handler was written `{closeDisc}`, one brace short |
 | Story | The tab's title is "Project Uniti" | In the design it read "Uniti: black landing with Atlas", the mock-up's working name |
 | Story, on a phone | The menu wraps onto a second line; the opening text wraps to the screen, clear of the side label "Story"; the opening section grows if its text needs it | The opening text ran past the screen's edge and was cut, and the menu's buttons were squeezed. Rules for screens up to 860 px only: on a computer the page is unchanged, pixel for pixel |
+| Every page, in the head | A tab icon, a short description, and a share image | Asked for by the system owner, who chose the icon and the image. The description is each page's own opening text. The share image's address is the GitHub Pages one, `https://unitios.github.io/uniti-site/`: it changes when the domain comes |
 | Open source vision, on a phone | The menu wraps below the name, as on Who we are and Build with us | The menu ran past the screen's edge. Rules for screens up to 760 px only |
 
 ## Status
