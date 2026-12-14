@@ -1,5 +1,5 @@
-// Makes the tab icon and the share image from the design itself: the logo and the ASCII Atlas
-// of the front page, its colours and its fonts. Writes them into design/, which the build copies.
+// Makes the tab icon and the share images from the design itself: the logo and the ASCII Atlas
+// of the front page (for share.png, tools/atlas-share.txt), its colours and its fonts. Writes them into design/, which the build copies.
 //
 //   node tools/brand.mjs     (needs the network: the fonts come from Google Fonts, as in the pages)
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -18,18 +18,22 @@ const fonts = /<link href="https:\/\/fonts\.googleapis\.com[^>]*>/.exec(page)[0]
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-14 -14 28 28"><rect x="-14" y="-14" width="28" height="28" fill="#0A0A0A"/>${logo}</svg>\n`;
 writeFileSync(join(DESIGN, 'icon.svg'), icon);
 
-// The share image, 1200 x 630: the name and the line of the front page, beside the whole Atlas.
+// The share image, 1200 x 630: the square's arrangement below, shrunk to 630 px high and centred, so that
+// apps which cut a square from the middle (WhatsApp) show what the square shows. Its Atlas is
+// tools/atlas-share.txt: ASCII made from a photo of the whole statue, framed exactly as the square
+// frames the front page's Atlas, but whole where the front page's is cut (the right of the sphere).
+const atlasShare = readFileSync(join(ROOT, 'tools', 'atlas-share.txt'), 'utf8').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const k = 630 / 800;
 const share = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><body style="margin:0;background:#0A0A0A">
 <div style="position:relative;width:1200px;height:630px;overflow:hidden;background:#0A0A0A">
-<pre style="position:absolute;right:0;top:0;transform:scale(0.7);transform-origin:top right;margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:7px;line-height:7.04px;letter-spacing:0;color:#EDEDEA;opacity:0.92;white-space:pre">${atlas}</pre>
-<div style="position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0A 0%,rgba(10,10,10,.85) 38%,rgba(10,10,10,0) 65%)"></div>
-<div style="position:absolute;left:80px;top:230px">
-<div style="display:flex;align-items:center;gap:23.5px;font-family:'Geist',system-ui,sans-serif;font-size:56px;font-weight:500;letter-spacing:-0.03em;line-height:1;color:#EDEDEA"><svg width="60.5" height="60.5" viewBox="-12 -12 24 24">${logo}</svg>Project Uniti</div>
-<p style="margin:34px 0 0;font-family:'Barlow',system-ui,sans-serif;font-size:30px;font-weight:500;letter-spacing:0.01em;color:#D6F53B">By humanity, for humanity.</p>
+<pre style="position:absolute;left:0;top:0;transform:scale(${0.95 * k});transform-origin:top left;margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:7px;line-height:7.04px;letter-spacing:0;color:#EDEDEA;opacity:0.22;white-space:pre">${atlasShare}</pre>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${44 * k}px">
+<svg width="${260 * k}" height="${260 * k}" viewBox="-12 -12 24 24">${logo}</svg>
+<div style="font-family:'Geist',system-ui,sans-serif;font-size:${96 * k}px;font-weight:500;letter-spacing:-0.035em;line-height:1;color:#FFFFFF">Project Uniti</div>
 </div></div></body></html>`;
 
-// The square share image, 800 x 800, for the apps that show a square (WhatsApp, Signal), often small
-// and with rounded corners: the logo and the name large, in the middle, the Atlas faint behind.
+// The square share image, 800 x 800: the logo and the name large, in the middle, the Atlas faint behind.
+// The pages no longer list it (two images make a gallery in Discord); it is kept as the model of share.png.
 const square = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><body style="margin:0;background:#0A0A0A">
 <div style="position:relative;width:800px;height:800px;overflow:hidden;background:#0A0A0A">
 <pre style="position:absolute;right:-60px;top:-40px;transform:scale(0.95);transform-origin:top right;margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:7px;line-height:7.04px;letter-spacing:0;color:#EDEDEA;opacity:0.22;white-space:pre">${atlas}</pre>
