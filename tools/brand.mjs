@@ -1,5 +1,5 @@
 // Makes the tab icon and the share images from the design itself: the logo and the ASCII Atlas
-// of the front page (for share.png, tools/atlas-share.txt), its colours and its fonts. Writes them into design/, which the build copies.
+// of the front page (for share-2.png, tools/atlas-share.txt), its colours and its fonts. Writes them into design/, which the build copies.
 //
 //   node tools/brand.mjs     (needs the network: the fonts come from Google Fonts, as in the pages)
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -33,7 +33,7 @@ const share = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><
 </div></div></body></html>`;
 
 // The square share image, 800 x 800: the logo and the name large, in the middle, the Atlas faint behind.
-// The pages no longer list it (two images make a gallery in Discord); it is kept as the model of share.png.
+// The pages no longer list it (two images make a gallery in Discord); it is kept as the model of share-2.png.
 const square = `<!DOCTYPE html><html><head><meta charset="utf-8">${fonts}</head><body style="margin:0;background:#0A0A0A">
 <div style="position:relative;width:800px;height:800px;overflow:hidden;background:#0A0A0A">
 <pre style="position:absolute;right:-60px;top:-40px;transform:scale(0.95);transform-origin:top right;margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:7px;line-height:7.04px;letter-spacing:0;color:#EDEDEA;opacity:0.22;white-space:pre">${atlas}</pre>
@@ -49,7 +49,7 @@ try {
     const f = work.write(`${name}.html`, `<!DOCTYPE html><html><body style="margin:0;background:#0A0A0A"><img src="icon.svg" width="${size}" height="${size}" style="display:block"></body></html>`);
     screenshot(f, join(DESIGN, name), { width: size, height: size, budget: 1000 });
   }
-  screenshot(work.write('share.html', share), join(DESIGN, 'share.png'), { width: 1200, height: 630, budget: 6000 });
+  screenshot(work.write('share.html', share), join(DESIGN, 'share-2.png'), { width: 1200, height: 630, budget: 6000 });
   screenshot(work.write('share-square.html', square), join(DESIGN, 'share-square.png'), { width: 800, height: 800, budget: 6000 });
 } finally { work.remove(); }
-console.log('design/: icon.svg, icon-32.png, apple-touch-icon.png, share.png, share-square.png');
+console.log('design/: icon.svg, icon-32.png, apple-touch-icon.png, share-2.png, share-square.png');
