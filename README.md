@@ -53,6 +53,7 @@ Only what the system's owner asked for.
 | Every page, on a phone (up to 600 px) | The four buttons give way to one button "Menu", which opens a full-screen list of the pages, numbered, the current one marked; "Close" or Esc closes it. A bar with the name and the button slides in while the visitor scrolls up, and away while they scroll down (`src/js/menu.js`). Without JavaScript the four buttons stay. Story and Open source vision: the opening heading larger (32 px), the text under it smaller (15 px). Story: the Atlas fades softly behind the name at the top | Asked for by the system owner, who chose the menu, the sizes and the fade from mock-ups |
 | Every page, in the head | A second share image, square: the logo and the name large in the middle, the Atlas faint behind | Apps that show a square, such as WhatsApp, show it small with rounded corners and cut the wide one. The wide one stays first, for the others |
 | Open source vision, on a phone | The menu wraps below the name, as on Who we are and Build with us | The menu ran past the screen's edge. Rules for screens up to 760 px only |
+| Every page | Every link to GitHub — in the menu, the footer, and Build with us's text — leads to the organisation's page, `https://github.com/UnitiOS`, in place of the specification's repository | Asked for by the system owner: the organisation's page now has a profile that explains the project and leads to each repository, the progress included. The address changes when the organisation is renamed |
 
 ## Status
 
