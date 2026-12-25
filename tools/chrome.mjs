@@ -17,18 +17,21 @@ const CANDIDATES = [
 export const CHROME = CANDIDATES.find((p) => existsSync(p));
 if (!CHROME) throw new Error('No Chrome found: set CHROME to its path.');
 
-export const PAGES = ['index', 'open-source', 'who-we-are', 'build-with-us'];
+export const PAGES = ['index', 'open-source', 'next-stage', 'who-we-are', 'build-with-us'];
 
 // Timers and animation frames do nothing, so the page stays in the state its first render left it in.
 export const FREEZE = '<script>window.setTimeout=function(){return 0};window.setInterval=function(){return 0};window.requestAnimationFrame=function(){return 0};</script>\n';
 
-// A work folder outside the repository, holding a page beside a copy of the runtime and the
-// other scripts of its folder.
+// A work folder outside the repository, holding a page beside a copy of the runtime, the other
+// scripts of its folder, and the design's images, so that the screenshots show them.
 export function workdir(runtime) {
   const dir = mkdtempSync(join(tmpdir(), 'uniti-site-'));
   mkdirSync(join(dir, 'js'));
   for (const f of readdirSync(dirname(runtime))) if (f !== 'dc-lite.js') copyFileSync(join(dirname(runtime), f), join(dir, 'js', f));
   copyFileSync(runtime, join(dir, 'js', 'dc-lite.js'));
+  const images = join(dirname(runtime), '..', '..', 'design');
+  mkdirSync(join(dir, 'img'));
+  for (const f of readdirSync(images)) if (f !== 'README.md') copyFileSync(join(images, f), join(dir, 'img', f));
   return {
     dir,
     write(name, html) { const p = join(dir, name); writeFileSync(p, html); return p; },

@@ -4,7 +4,7 @@ The front page of Uniti OS, and later its documentation, served as a static site
 
 | Folder | Holds |
 |---|---|
-| `src/` | **The design's pages, as given by the system's owner**, with only the changes the system's owner asked for (below): Story (`index.html`), Open source vision, Who we are, Build with us, and their runtime `js/dc-lite.js`. Edit the pages here |
+| `src/` | **The design's pages, as given by the system's owner**, with only the changes the system's owner asked for (below): Story (`index.html`), Open source vision, The next stage, Who we are, Build with us, and their runtime `js/dc-lite.js`. Edit the pages here |
 | `site/` | **What is published**: built from `src/` by `tools/build.mjs`; never edited by hand |
 | `tools/` | The build and the checks (Node 22 and Chrome; no other dependency) |
 | [`design/`](design/README.md) | Assets the pages use as separate files. **Public once merged** — see its README |
@@ -57,6 +57,9 @@ Only what the system's owner asked for.
 | Every page | Every link to GitHub — in the menu, the footer, and Build with us's text — leads to the organisation's page, `https://github.com/UnitiOS`, in place of the specification's repository | Asked for by the system owner: the organisation's page now has a profile that explains the project and leads to each repository, the progress included. The address changes when the organisation is renamed |
 | Every page | The text revised by the system owner (14 Dec 2026). Story: wording in chapters 01–04 and the last, a tenth capability "Clarity in work", "That starts with a foundation no one can enclose." and "This story is still being written." as standalone lines. Open source vision: eight principles, the eighth "Everything aligned to one shared purpose"; chapter 04's wording; the pledge in three paragraphs; nine questions, three of them new, in a new order; "None of this can be built alone." before the button. Who we are: purpose, vision and mission. Build with us: the line above the form | Asked for by the system owner, from their revised text of the four pages. Every new line, item and question uses the design's own markup; no new style. The roadmap, the expected date and the contact address are unchanged |
 | Story, Open source vision | The text revised by the system owner (22 Dec 2026). Story: chapter 01's two paragraphs on why software became silos and what AI needs; the ten capabilities rewritten, in a new order, and the paragraph after them; wording in chapters 06 and 07; "This story of who owns the digital future is still being written."; the side label "Story", without "Draft 0.1". Open source vision: the eighth principle "Everything tested for flourishing", chapter 05's measures, chapter 07 named "Common questions" and "Q&A", and a tenth question, "Why does everything on Uniti have to be open source?". Who we are and Build with us: their text is unchanged | Asked for by the system owner, from their revised text of the pages. Followed word for word; every new line uses the design's own markup |
+| The next stage | **A new page**, `next-stage.html`, as given in the system owner's design: ten slides with arrows and a counter. Its text is the system owner's of 22 December, word for word. Its links to GitHub lead to the organisation's page, as on every page. For a visitor who has turned motion off, the diagram stands still and the slides change without sliding | Asked for by the system owner |
+| The next stage, on a phone and a tablet | On a phone, the name, the menu and the opening as on the other pages. Up to 760 px, each card is as tall as its text and the arrows stand above it. From 761 to 960 px, a card grows when its text needs it. Up to 960 px, the summary's stages are in lines under each field. The images and the diagram are hidden up to 760 px, as in the design | In the design the menu and the text were cut, and the summary's stages lay over each other. The system owner approved the change; on a computer the page is as given |
+| Open source vision | In the sources, the words "the next stage of evolution" lead to The next stage | The new page needs a way in, and its own button leads back here. No word is added |
 
 ## Status
 
@@ -64,6 +67,6 @@ Only what the system's owner asked for.
 |---|---|
 | The repository, its protection | Done |
 | The design | Received (in `private/`), its pages in `src/` |
-| The pages — four, the design unchanged | Built, checked |
+| The pages — five, the design unchanged | Built, checked |
 | GitHub Pages, as a trial | On line since 2026-12-12: `https://unitios.github.io/uniti-site/` |
 | On line with the domain | — |
